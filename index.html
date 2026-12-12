@@ -65,7 +65,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
       flex: 1;
     }
@@ -90,7 +90,7 @@
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 6px;
-      padding: 3px 6px;
+      padding: 4px 8px;
       font-size: 12.5px;
       font-weight: 700;
       outline: none;
@@ -525,7 +525,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -565,11 +565,12 @@
     }
 
     .modal-body {
-      padding: 12px;
+      padding: 10px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      width: 100%;
     }
 
     /* PDF Choice Buttons */
@@ -621,29 +622,46 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      width: 100%;
+      overflow: hidden;
     }
 
     .saved-file-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .saved-file-info {
+      flex: 1;
+      min-width: 0;
     }
 
     .saved-file-title {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .saved-file-meta {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #64748b;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .saved-file-actions {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .mini-pill-btn {
@@ -651,25 +669,28 @@
       background: #fff;
       color: #0f172a;
       border-radius: 6px;
-      padding: 4px 8px;
+      padding: 4px 7px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .mini-pill-btn.danger {
       color: #dc2626;
       border-color: #fecaca;
+      background: #fef2f2;
     }
 
     .file-preview-box {
       background: #0f172a;
       color: #e2e8f0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       padding: 8px;
       border-radius: 6px;
       white-space: pre-wrap;
+      word-break: break-word;
       display: none;
     }
 
@@ -683,25 +704,30 @@
 <div class="app">
   <!-- STICKY TOP -->
   <div class="sticky-top">
-    <!-- 1. Header with Country Pull-Down Menu -->
+    <!-- 1. Header with Single Flag + Country Pull-Down Menu -->
     <div class="header">
       <div class="brand">
         <div class="flag" id="flagContainer"></div>
         <div class="country-select-wrap">
           <select id="countrySelector" class="country-select" onchange="switchCountry(this.value)">
-            <option value="JPY">🇯🇵 Japan (JPY ¥)</option>
-            <option value="SGD">🇸🇬 Singapore (SGD S$)</option>
-            <option value="THB">🇹🇭 Thailand (THB ฿)</option>
-            <option value="LAK">🇱🇦 Laos (LAK ₭)</option>
-            <option value="VND">🇻🇳 Vietnam (VND ₫)</option>
-            <option value="KHR">🇰🇭 Cambodia (KHR ៛)</option>
-            <option value="IDR">🇮🇩 Indonesia (IDR Rp)</option>
-            <option value="CNY">🇨🇳 China (CNY ¥)</option>
-            <option value="INR">🇮🇳 India (INR ₹)</option>
-            <option value="LKR">🇱🇰 Sri Lanka (LKR Rs)</option>
-            <option value="MVR">🇲🇻 Maldives (MVR Rf)</option>
-            <option value="MUR">🇲🇺 Mauritius (MUR Rs)</option>
-            <option value="KZT">🇰🇿 Kazakhstan (KZT ₸)</option>
+            <option value="JPY">Japan (JPY ¥)</option>
+            <option value="SGD">Singapore (SGD S$)</option>
+            <option value="THB">Thailand (THB ฿)</option>
+            <option value="LAK">Laos (LAK ₭)</option>
+            <option value="VND">Vietnam (VND ₫)</option>
+            <option value="KHR">Cambodia (KHR ៛)</option>
+            <option value="IDR">Indonesia (IDR Rp)</option>
+            <option value="CNY">China (CNY ¥)</option>
+            <option value="INR">India (INR ₹)</option>
+            <option value="NPR">Nepal (NPR Rs)</option>
+            <option value="LKR">Sri Lanka (LKR Rs)</option>
+            <option value="MVR">Maldives (MVR Rf)</option>
+            <option value="MUR">Mauritius (MUR Rs)</option>
+            <option value="KZT">Kazakhstan (KZT ₸)</option>
+            <option value="AUD">Australia (AUD A$)</option>
+            <option value="NZD">New Zealand (NZD NZ$)</option>
+            <option value="ZAR">South Africa (ZAR R)</option>
+            <option value="CHF">Switzerland (CHF Fr)</option>
           </select>
         </div>
       </div>
@@ -731,10 +757,15 @@
             <option value="IDR">IDR</option>
             <option value="CNY">CNY</option>
             <option value="INR">INR</option>
+            <option value="NPR">NPR</option>
             <option value="LKR">LKR</option>
             <option value="MVR">MVR</option>
             <option value="MUR">MUR</option>
             <option value="KZT">KZT</option>
+            <option value="AUD">AUD</option>
+            <option value="NZD">NZD</option>
+            <option value="ZAR">ZAR</option>
+            <option value="CHF">CHF</option>
             <option value="USD">USD</option>
           </select>
         </div>
@@ -752,10 +783,15 @@
             <option value="IDR">IDR</option>
             <option value="CNY">CNY</option>
             <option value="INR">INR</option>
+            <option value="NPR">NPR</option>
             <option value="LKR">LKR</option>
             <option value="MVR">MVR</option>
             <option value="MUR">MUR</option>
             <option value="KZT">KZT</option>
+            <option value="AUD">AUD</option>
+            <option value="NZD">NZD</option>
+            <option value="ZAR">ZAR</option>
+            <option value="CHF">CHF</option>
             <option value="USD">USD</option>
           </select>
         </div>
@@ -1014,6 +1050,17 @@
       tzAbbr: "IST",
       flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="200" fill="#FF9933"/><rect y="200" width="900" height="200" fill="#FFFFFF"/><rect y="400" width="900" height="200" fill="#138808"/><circle cx="450" cy="300" r="85" fill="none" stroke="#000080" stroke-width="14"/><circle cx="450" cy="300" r="20" fill="#000080"/></svg>`
     },
+    NPR: {
+      name: "Nepal",
+      code: "NPR",
+      symbol: "Rs",
+      pdfSymbol: "NPR ",
+      decimals: 2,
+      defaultMyrToLocal: 35.50,
+      tz: "Asia/Kathmandu",
+      tzAbbr: "NPT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#003893"/><polygon points="150,40 720,300 340,300 760,560 150,560" fill="#DC143C" stroke="#FFFFFF" stroke-width="24"/></svg>`
+    },
     LKR: {
       name: "Sri Lanka",
       code: "LKR",
@@ -1057,6 +1104,50 @@
       tz: "Asia/Almaty",
       tzAbbr: "ALMT",
       flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#00AFCA"/><circle cx="450" cy="270" r="110" fill="#FEC50C"/><path d="M270,400 Q450,470 630,400 Q450,430 270,400 Z" fill="#FEC50C"/></svg>`
+    },
+    AUD: {
+      name: "Australia",
+      code: "AUD",
+      symbol: "A$",
+      pdfSymbol: "AUD ",
+      decimals: 2,
+      defaultMyrToLocal: 0.35,
+      tz: "Australia/Sydney",
+      tzAbbr: "AEST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#00008B"/><rect width="450" height="300" fill="#00008B"/><path d="M0,0 L450,300 M450,0 L0,300" stroke="#FFFFFF" stroke-width="50"/><path d="M225,0 V300 M0,150 H450" stroke="#FFFFFF" stroke-width="85"/><path d="M225,0 V300 M0,150 H450" stroke="#FF0000" stroke-width="50"/><polygon points="225,380 245,435 305,435 255,470 275,525 225,490 175,525 195,470 145,435 205,435" fill="#FFFFFF"/><circle cx="675" cy="140" r="24" fill="#FFFFFF"/><circle cx="580" cy="260" r="24" fill="#FFFFFF"/><circle cx="770" cy="240" r="24" fill="#FFFFFF"/><circle cx="675" cy="450" r="24" fill="#FFFFFF"/></svg>`
+    },
+    NZD: {
+      name: "New Zealand",
+      code: "NZD",
+      symbol: "NZ$",
+      pdfSymbol: "NZD ",
+      decimals: 2,
+      defaultMyrToLocal: 0.38,
+      tz: "Pacific/Auckland",
+      tzAbbr: "NZST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#00247D"/><path d="M0,0 L450,300 M450,0 L0,300" stroke="#FFFFFF" stroke-width="50"/><path d="M225,0 V300 M0,150 H450" stroke="#FFFFFF" stroke-width="85"/><path d="M225,0 V300 M0,150 H450" stroke="#CC142B" stroke-width="50"/><circle cx="675" cy="130" r="26" fill="#CC142B" stroke="#FFFFFF" stroke-width="8"/><circle cx="580" cy="255" r="26" fill="#CC142B" stroke="#FFFFFF" stroke-width="8"/><circle cx="770" cy="235" r="26" fill="#CC142B" stroke="#FFFFFF" stroke-width="8"/><circle cx="675" cy="460" r="28" fill="#CC142B" stroke="#FFFFFF" stroke-width="8"/></svg>`
+    },
+    ZAR: {
+      name: "South Africa",
+      code: "ZAR",
+      symbol: "R",
+      pdfSymbol: "ZAR ",
+      decimals: 2,
+      defaultMyrToLocal: 4.10,
+      tz: "Africa/Johannesburg",
+      tzAbbr: "SAST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="300" fill="#E03C31"/><rect y="300" width="900" height="300" fill="#001489"/><polygon points="0,0 450,300 0,600" fill="#000000"/><path d="M0,0 L450,300 H900 M0,600 L450,300" stroke="#FFFFFF" stroke-width="140" fill="none"/><path d="M0,0 L450,300 H900 M0,600 L450,300" stroke="#007749" stroke-width="95" fill="none"/><polygon points="0,95 310,300 0,505" fill="#000000" stroke="#FFB81C" stroke-width="35"/></svg>`
+    },
+    CHF: {
+      name: "Switzerland",
+      code: "CHF",
+      symbol: "Fr",
+      pdfSymbol: "CHF ",
+      decimals: 2,
+      defaultMyrToLocal: 0.20,
+      tz: "Europe/Zurich",
+      tzAbbr: "CET",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#DA291C"/><rect x="390" y="135" width="120" height="330" fill="#FFFFFF"/><rect x="285" y="240" width="330" height="120" fill="#FFFFFF"/></svg>`
     }
   };
 
@@ -1073,10 +1164,15 @@
     IDR: 3580.00,
     CNY: 1.63,
     INR: 22.19,
+    NPR: 35.50,
     LKR: 66.50,
     MVR: 3.48,
     MUR: 10.45,
     KZT: 112.50,
+    AUD: 0.35,
+    NZD: 0.38,
+    ZAR: 4.10,
+    CHF: 0.20,
     USD: 0.225
   };
 
@@ -1144,11 +1240,9 @@
     document.getElementById("amount").placeholder = `${c.symbol} ${c.code}`;
     document.getElementById("expensesCardTitle").textContent = `${c.name} Expenses`;
 
-    // Sync Quick Converter right side to selected country
     document.getElementById("convCurrencyLeft").value = "MYR";
     document.getElementById("convCurrencyRight").value = c.code;
 
-    // Load saved data for this specific country from IndexedDB
     const savedState = await loadStateFromIndexedDB(currentCode);
     const defaultMyrToLoc = myrRates[c.code] || c.defaultMyrToLocal;
 
@@ -1191,7 +1285,6 @@
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     const c = cfg();
 
-    // Header
     doc.setFillColor(15, 23, 42);
     doc.rect(0, 0, 210, 32, "F");
 
@@ -1205,7 +1298,6 @@
     doc.setTextColor(148, 163, 184);
     doc.text(`Date: ${todayStr}  |  Rate: 1 ${c.code} = ${locToMyr.toFixed(6)} MYR (1 MYR = ${myrToLoc.toFixed(2)} ${c.code})`, 14, 24);
 
-    // Budget & Totals Box
     const remLoc = budgetLoc - totalLocal;
     const remMYR = budgetMYR - totalMYR;
 
@@ -1229,7 +1321,6 @@
     doc.setTextColor(remLoc < 0 ? 220 : 22, remLoc < 0 ? 38 : 163, remLoc < 0 ? 38 : 74);
     doc.text(`${c.pdfSymbol}${formatLocalPlain(remLoc)} (RM ${remMYR.toFixed(2)})`, 145, 54);
 
-    // Table Header
     let y = 72;
     doc.setFillColor(37, 99, 235);
     doc.rect(14, y, 182, 9, "F");
@@ -1487,14 +1578,14 @@
       card.className = "saved-file-card";
       card.innerHTML = `
         <div class="saved-file-top">
-          <div>
+          <div class="saved-file-info">
             <div class="saved-file-title">${rep.fileName}</div>
             <div class="saved-file-meta">${rep.dateStr} • ${timeLabel} • ${rep.summaryLabel || ""}</div>
           </div>
           <div class="saved-file-actions">
             <button class="mini-pill-btn" onclick="togglePreview(${rep.id})">View</button>
-            <button class="mini-pill-btn" onclick="redownloadReport(${rep.id})">⬇️</button>
-            <button class="mini-pill-btn danger" onclick="deleteSavedReport(${rep.id})">🗑️</button>
+            <button class="mini-pill-btn" onclick="redownloadReport(${rep.id})" title="Save TXT to Phone">⬇️</button>
+            <button class="mini-pill-btn danger" onclick="deleteSavedReport(${rep.id})" title="Delete">🗑️</button>
           </div>
         </div>
         <div class="file-preview-box" id="preview-${rep.id}">${rep.content}</div>
@@ -1512,10 +1603,16 @@
     const reports = await getAllSavedReports();
     const found = reports.find(r => r.id === id);
     if (!found) return;
-    triggerBlobDownload(found.fileName, found.content);
+    triggerTxtSave(found.fileName, found.content);
   }
 
-  function triggerBlobDownload(fileName, content) {
+  function triggerTxtSave(fileName, content) {
+    // 1. Native Android APK bridge -> saves directly to Documents/
+    if (window.AndroidNative && typeof window.AndroidNative.saveTxt === "function") {
+      window.AndroidNative.saveTxt(fileName, content);
+      return;
+    }
+    // 2. Desktop / Mobile Browser fallback
     const blob = new Blob([content], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1523,6 +1620,7 @@
     a.download = fileName;
     a.click();
     URL.revokeObjectURL(url);
+    showToast(`Saved ${fileName}`);
   }
 
   // ==========================================
@@ -1814,8 +1912,7 @@
     const fileName = `${c.name.replace(/ /g, "_")}_Expenses_${todayStr.replace(/ /g, "_")}.txt`;
     const summaryLabel = `${c.symbol}${formatLocal(totalLocal)} (RM${totalMYR.toFixed(2)})`;
     await saveReportFileToIndexedDB(fileName, txt, summaryLabel);
-    triggerBlobDownload(fileName, txt);
-    showToast("Saved report");
+    triggerTxtSave(fileName, txt);
   }
 
   async function loadData() {
